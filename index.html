@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vz0Xc+1gpVMxQCsh+PoCAe+Nnbzc+xG46wt0H/y0rr0=' 'sha256-PXvAbUHOsjlMvZqs709SoqVf9kwA5sBF7zi0eRE1zMQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://pangqiao.goatcounter.com; connect-src https://pangqiao.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vz0Xc+1gpVMxQCsh+PoCAe+Nnbzc+xG46wt0H/y0rr0=' 'sha256-axRcHs+YS4U9tVExN4sUaiUn9qEpg5yTkcQkUVuQpb8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://pangqiao.goatcounter.com; connect-src https://pangqiao.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>旁敲測擊</title>
@@ -454,9 +454,9 @@ function end(){
 }
 // 第一次用手機打開時，教學生加到主畫面（網頁無法強制，只能引導）
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Mac/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA);
-const APP=/ Line\//i.test(UA)?'LINE':/Instagram/i.test(UA)?'IG':/FBAN|FBAV|FB_IAB/.test(UA)?'FB':'';
+const APP=/ Line\//i.test(UA)?'LINE':/Barcelona|Threads/i.test(UA)?'脆':/Instagram/i.test(UA)?'IG':/FBAN|FBAV|FB_IAB/.test(UA)?'FB':'';
 const added=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const needGuide=()=>(IOS||AND)&&!added()&&!load('guide',0);
+const needGuide=()=>(IOS||AND)&&!added()&&(!!APP||!load('guide',0));
 function guide(){
  const st=APP=='LINE'?['按下面的按鈕，改用手機的瀏覽器打開','在瀏覽器裡，這一頁會教你怎麼加到主畫面']:APP?['點畫面右上角的 ⋯','選「在瀏覽器中開啟」','在瀏覽器裡，這一頁會教你怎麼加到主畫面']:IOS?[(/CriOS/.test(UA)?'點網址列旁邊的分享按鈕':'點 Safari 的分享按鈕')+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H5v12h14V9h-3M12 15V3M8 6.5 12 3l4 3.5"/></svg>'+(/CriOS/.test(UA)?'':'，沒看到就先點 ⋯'),'往下滑，選「加入主畫面」','按「新增」，再從主畫面的圖示打開']:/SamsungBrowser/.test(UA)?['點右下角的 ☰','選「新增頁面至」，再選「主螢幕」','按「新增」，再從主畫面的圖示打開']:/Firefox/.test(UA)?['點瀏覽器的 ⋮','選「新增至主畫面」','按「新增」，再從主畫面的圖示打開']:['點瀏覽器右上角的 ⋮','選「加到主畫面」','按「新增」，再從主畫面的圖示打開'];
  show('page');$('#page').innerHTML=`<div class="page end guide"><img src="${IMG.tell}" alt="佐老師"><h2>${APP?'換瀏覽器開':'先放到主畫面'}</h2><p>${APP?`在 ${APP} 裡面玩，下次錯題會找不到。`:'以後點圖示就能玩，錯題也比較不會不見。'}</p><ol>${st.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>${APP=='LINE'&&base()?`<a class="go" id="ext" href="${base()}?openExternalBrowser=1">用瀏覽器打開</a>`:''}<button class="alt" id="skip">先玩再說</button></div>`;
