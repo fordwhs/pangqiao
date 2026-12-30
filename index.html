@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCYNuVyxZwatHXt3PJi+3ADS48TjbQ7+kJu0IEUImJA=' 'sha256-rC97aqdJC9bKviZXPMakenkifMpu+nqh3ze7u7NALpw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://pangqiao.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vz0Xc+1gpVMxQCsh+PoCAe+Nnbzc+xG46wt0H/y0rr0=' 'sha256-6nTv26wMFhuHjSGQbL2usv5+PVgQGgscwpkub3ltFaA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://pangqiao.goatcounter.com; connect-src https://pangqiao.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>旁敲測擊</title>
@@ -32,6 +32,7 @@ h1,h2,p{margin:0}
 .hero img{position:absolute;left:4%;bottom:0;height:82%;max-height:430px}
 .hero h1{position:absolute;right:max(7%,22px);top:calc(env(safe-area-inset-top) + 26px);writing-mode:vertical-rl;font-size:clamp(54px,9.4vh,84px);line-height:1.1;letter-spacing:.06em}
 .hero h1 span{position:relative}.hero h1 span::before{content:"";position:absolute;inset:-.03em -.06em;border:3px solid #f0cf7a;border-radius:50%;transform:rotate(-8deg)}.hero h1 span::after{content:"側";position:absolute;right:calc(100% + .2em);top:.55em;font-size:.46em;line-height:1;letter-spacing:0;color:#f0cf7a;background:var(--red);border-radius:4px;padding:.14em}
+#plays{position:absolute;right:10px;bottom:5px;z-index:2;padding:2px 12px;border-radius:99px;background:#fdf6e8;color:#a63a28;font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
 .hero p{position:absolute;right:calc(max(7%,22px) + clamp(66px,11.6vh,104px));top:calc(env(safe-area-inset-top) + 32px);writing-mode:vertical-rl;font-size:16px;letter-spacing:.14em}
 .menu{padding:18px max(18px,env(safe-area-inset-left)) calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;width:100%;max-width:640px;margin:0 auto;align-content:center}
 .mode{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 16px 10px 10px;text-align:left;width:100%}
@@ -99,24 +100,24 @@ h1,h2,p{margin:0}
 .flag{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;margin-top:6px;font-size:15px}.flag[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
 .foot{font-size:13.5px;color:var(--soft);text-align:center;line-height:1.5}
 @media (min-width:700px) and (min-height:700px){body{font-size:20px}.src,.hint,.mode span,.mode em,.opt small,.list p{font-size:18px}.mode i{width:72px;height:72px;font-size:40px}.mode b{font-size:26px}.row>*{min-height:60px;font-size:19px}.opt{font-size:24px;padding:18px 20px}#play[data-m=c] h2{font-size:32px}.say{font-size:42px}.swipe{width:560px}.swipe p{font-size:27px}.swipe .w4{font-size:60px}.menu{max-width:700px;gap:14px}.foot{font-size:16px}.go{min-height:68px;font-size:24px}.in h2{font-size:31px}.in img{height:150px}.tile{font-size:36px}.tile.z{font-size:54px}}
-@media (max-width:440px){.row{gap:7px}.row>*{font-size:14px;gap:4px;padding:0 3px;white-space:nowrap}.row svg{width:18px;height:18px}}
+@media (max-width:440px){.foot{font-size:13px;line-height:1.4}.row{gap:7px}.row>*{font-size:14px;gap:4px;padding:0 3px;white-space:nowrap}.row svg{width:18px;height:18px}}
 /* 平板橫放 */
 @media (min-width:820px) and (orientation:landscape){#home{flex-direction:row}.hero{flex:0 0 46%}.menu{align-content:center;padding-inline:36px}.mode{padding-block:16px}
 #play:not([data-m=c]){max-width:1040px}#play[data-m=r] .body{flex-direction:row;align-items:center;gap:36px}#play[data-m=r] .tiles{flex:1}.tile{min-height:120px;font-size:34px}.tile.z{font-size:54px}}
 .body{flex:1;display:flex;flex-direction:column;min-height:0}
 @media (max-height:680px) and (orientation:portrait){.in img{height:84px}.hero{min-height:216px}.hero h1{font-size:44px;top:16px}.hero p{font-size:14px;letter-spacing:.04em;top:18px}.hero{flex-basis:200px}.foot{font-size:13px;line-height:1.4}.row>*{min-height:44px}.menu{gap:8px;padding-top:12px}.mode{padding-block:7px}.mode i{width:46px;height:46px;font-size:25px}}
-@media (max-height:500px){#play{height:auto}}
+@media (max-height:500px) and (orientation:landscape){#play:not([data-m=c]){min-height:0;max-width:none;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.bar{min-height:40px}.x{height:40px}.hint{display:none}#play:not([data-m=c]) .body{flex-direction:row;align-items:center;gap:20px}#play:not([data-m=c]) #q{gap:6px;padding:4px 0}.grid{width:124px;font-size:82px}.say{font-size:24px}.tiles{flex:1}.tile{min-height:76px}.swipe{height:auto;min-height:0;width:100%;padding:16px;gap:8px}.swipe .w4{font-size:32px}.swipe p{font-size:17px;line-height:1.55}.two{grid-template-columns:1fr;width:170px;flex:none}.stamp{font-size:22px;top:8px;padding:5px 7px}.in{padding-top:10px}.in h2{font-size:21px}.in p{margin:2px 0 8px}.go{min-height:46px}.in img{height:70px}#home{flex-direction:row}.hero::before{width:210px;left:-20px;bottom:-40px}.hero img{height:72%}#plays{right:auto;left:8px;font-size:12px;bottom:4px}.hero{flex:0 0 42%;min-height:0;height:100dvh}.hero h1{font-size:42px;right:22px;top:16px}.hero p{font-size:14px;right:88px;top:20px}.menu{gap:7px;padding:8px 18px;align-content:center}.mode{padding:5px 12px 5px 8px}.mode i{width:44px;height:44px;font-size:24px}.mode b{font-size:18px}.row>*{min-height:44px;font-size:14px;gap:4px;padding:0 3px}.foot{font-size:13px;line-height:1.35}}
 </style>
 </head>
 <body>
 <main id="home">
- <div class="hero"><img id="me" alt="佐老師的 Q 版人物，戴著寫有字慧的眼鏡"><p>佐的國文課</p><h1 aria-label="旁敲測擊">旁敲<span>測</span>擊</h1></div>
+ <div class="hero"><img id="me" alt="佐老師的 Q 版人物，戴著寫有字慧的眼鏡"><p>佐的國文課</p><h1 aria-label="旁敲測擊">旁敲<span>測</span>擊</h1><div id="plays" hidden></div></div>
  <div class="menu">
   <button class="mode" id="m-r"><i>音</i><div><b>單題速答</b><span>字音、字形，一題 12 秒</span></div><em id="b-r"></em></button>
   <button class="mode" id="m-c"><i>比</i><div><b>比較考題</b><span>學測真題與課文，四選一</span></div><em id="b-c"></em></button>
   <button class="mode" id="m-i"><i>成</i><div><b>成語用法</b><span>適當右滑，不適當左滑</span></div><em id="b-i"></em></button>
   <div class="row"><button id="wrong">錯題本</button><a id="yt" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="4.5" fill="#a63a28"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>YouTube</a><a id="ig" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#a63a28" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17" cy="7" r=".8" fill="#a63a28"/></svg>Instagram</a></div>
-  <p class="foot" id="foot">成語正寫是「旁敲側擊」，測是學測的測。<br>讀音以教育部《國語辭典簡編本》為準，個別字依課本</p>
+  <p class="foot" id="foot">成語正寫是「旁敲側擊」，測是學測的測。<br>讀音以教育部《國語辭典簡編本》為準</p>
  </div>
 </main>
 <main id="play" hidden></main><main id="page" hidden></main><div id="why" role="status" hidden></div>
@@ -238,7 +239,7 @@ const Z=[
 ["109 學測","準備就＿","緒",["序","敘","續"],"緒是頭緒，就緒是事情安排妥當。",1],
 ["109 學測","＿肩接踵","摩",["磨","魔","模"],"摩是碰觸：人多到肩膀碰肩膀、腳跟接腳跟。",1],
 ["109 學測","浮光＿影","掠",["略","擄","諒"],"掠是輕輕拂過，像水面的反光、一閃而過的影子。",1],
-["110 學測","妙趣＿生","橫",["恆","衡","恒"],"橫生是到處洋溢、不斷流露。",1],
+["110 學測","妙趣＿生","橫",["恆","衡","亨"],"橫生是到處洋溢、不斷流露。",1],
 ["110 學測","大＿朵頤","快",["塊","筷","會"],"快是痛快；朵頤是鼓動腮幫子吃東西。",1],
 ["〈鴻門宴〉","高潮＿起","迭",["疊","跌","諜"],"迭是輪流、接連，高潮一個接著一個。",1],
 ["〈鴻門宴〉","暗潮＿湧","洶",["胸","兇","匈"],"洶湧是水勢猛烈翻騰，所以是三點水。",1],
@@ -373,9 +374,12 @@ const duelLink=(m,n,t,L)=>`${base()}?openExternalBrowser=1#duel-${m}-${n}-${t}-$
 const readDuel=()=>{const x=location.hash.match(/^#duel-([rci])-(\d+)-(\d+)-([0-9a-z]+)$/);if(!x)return;const L=(x[4].match(/.{4}/g)||[]).map(c=>CODE[c]);return {m:x[1],n:+x[2],t:+x[3],L:L.length==LEN[x[1]]&&L.every(k=>k&&Q[k].m==x[1])&&new Set(L).size==L.length&&+x[2]<=L.length&&+x[3]<=9999?L:null}};
 const buzz=n=>{try{navigator.vibrate?.(n)}catch{}},// 統計人次：只向 GoatCounter 要一張 1x1 圖片，不載入外部程式、不用 cookie
 hit=p=>{if(!SET.count||!/^[a-z0-9-]+$/.test(SET.count))return;const q=new URLSearchParams({p,rnd:Math.random().toString(36).slice(2)});if(p!='/')q.set('e','true');else{q.set('t','旁敲測擊');if(document.referrer)q.set('r',document.referrer);q.set('s',[screen.width,screen.height,devicePixelRatio||1])}new Image().src=`https://${SET.count}.goatcounter.com/count?${q}`};
-const show=v=>{S.view=v;for(const x of['home','play','page'])$('#'+x).hidden=x!=v;$('#why').hidden=true;cancelAnimationFrame(raf);scrollTo(0,0)};
+const show=v=>{S.view=v;for(const x of['home','play','page'])$('#'+x).hidden=x!=v;$('#why').hidden=true;cancelAnimationFrame(raf);scrollTo(0,0);if(v!='home'&&!history.state?.inGame)try{history.pushState({inGame:1},'')}catch{}};
 
-function home(){show('home');for(const m of'rci')$('#b-'+m).textContent=best[m]!=null?'最佳 '+best[m]+'/'+LEN[m]:'';$('#wrong').textContent=wrong.length?'錯題本 '+wrong.length:'錯題本'}
+// 手機返回鍵：先回首頁，不會直接離開遊戲
+function home(){if(history.state?.inGame)history.back();else drawHome()}
+addEventListener('popstate',()=>{if(!history.state?.inGame&&S.view!='home')drawHome()});
+function drawHome(){show('home');for(const m of'rci')$('#b-'+m).textContent=best[m]!=null?'最佳 '+best[m]+'/'+LEN[m]:'';$('#wrong').textContent=wrong.length?'錯題本 '+wrong.length:'錯題本'}
 function start(m,list,vs){
  let L=list;
  if(!L){L=mix(ids(m)).slice(0,LEN[m]);if(m=='r'){const a=mix(ids('r').filter(k=>!Q[k].k)).slice(0,6),b=mix(ids('r').filter(k=>Q[k].k)).slice(0,4);L=mix([...a,...b])}
@@ -431,7 +435,7 @@ function result(ok,h,p){
  const c=Q[id].m=='c';w.innerHTML=`<div class="in">${c?'':`<img src="${IMG[ok?'ok':'no']}" alt="">`}<h2>${ok?'答對！':'答錯了。'}${c?'':h}</h2><p>${p}</p><button class="go" id="next">${last?'看成績':'下一題'}</button></div>`;
  document.querySelector('.pips').children[S.i].className=ok?'o':'n';document.querySelector('.score').textContent=S.log.filter(Boolean).length+' 分';
  if(c){const h=w.offsetHeight+14,y=document.querySelector('.opt.y');$('#play').style.paddingBottom=h+'px';y.style.scrollMarginBottom=h+'px';y.scrollIntoView({block:'nearest'})}
- $('#next').onclick=()=>{$('#play').style.paddingBottom='';last?end():(S.i++,ask())};
+ $('#next').onclick=()=>{$('#next').onclick=null;$('#play').style.paddingBottom='';last?end():(S.i++,ask())};
 }
 function end(){
  const n=S.log.filter(Boolean).length,t=S.L.length,sec=Math.max(1,Math.round(S.ms/1e3)),r=n/t,m=S.mode,L=S.L,v=S.vs,miss=L.filter((_,i)=>!S.log[i]);
@@ -452,7 +456,7 @@ const APP=/ Line\//i.test(UA)?'LINE':/Instagram/i.test(UA)?'IG':/FBAN|FBAV|FB_IA
 const added=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const needGuide=()=>(IOS||AND)&&!added()&&!load('guide',0);
 function guide(){
- const st=APP=='LINE'?['按下面的按鈕，改用手機的瀏覽器打開','在瀏覽器裡，這一頁會教你怎麼加到主畫面']:APP?['點畫面右上角的 ⋯','選「在瀏覽器中開啟」','在瀏覽器裡，這一頁會教你怎麼加到主畫面']:IOS?['點 Safari 的分享按鈕 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H5v12h14V9h-3M12 15V3M8 6.5 12 3l4 3.5"/></svg>，沒看到就先點 ⋯','往下滑，選「加入主畫面」','按「新增」，再從主畫面的圖示打開']:['點瀏覽器右上角的 ⋮','選「加到主畫面」','按「新增」，再從主畫面的圖示打開'];
+ const st=APP=='LINE'?['按下面的按鈕，改用手機的瀏覽器打開','在瀏覽器裡，這一頁會教你怎麼加到主畫面']:APP?['點畫面右上角的 ⋯','選「在瀏覽器中開啟」','在瀏覽器裡，這一頁會教你怎麼加到主畫面']:IOS?[(/CriOS/.test(UA)?'點網址列旁邊的分享按鈕':'點 Safari 的分享按鈕')+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H5v12h14V9h-3M12 15V3M8 6.5 12 3l4 3.5"/></svg>'+(/CriOS/.test(UA)?'':'，沒看到就先點 ⋯'),'往下滑，選「加入主畫面」','按「新增」，再從主畫面的圖示打開']:/SamsungBrowser/.test(UA)?['點右下角的 ☰','選「新增頁面至」，再選「主螢幕」','按「新增」，再從主畫面的圖示打開']:/Firefox/.test(UA)?['點瀏覽器的 ⋮','選「新增至主畫面」','按「新增」，再從主畫面的圖示打開']:['點瀏覽器右上角的 ⋮','選「加到主畫面」','按「新增」，再從主畫面的圖示打開'];
  show('page');$('#page').innerHTML=`<div class="page end guide"><img src="${IMG.tell}" alt="佐老師"><h2>${APP?'換瀏覽器開':'先放到主畫面'}</h2><p>${APP?`在 ${APP} 裡面玩，下次錯題會找不到。`:'以後點圖示就能玩，錯題也比較不會不見。'}</p><ol>${st.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>${APP=='LINE'&&base()?`<a class="go" id="ext" href="${base()}?openExternalBrowser=1">用瀏覽器打開</a>`:''}<button class="alt" id="skip">先玩再說</button></div>`;
  $('#skip').onclick=()=>{save('guide',1);home()};
 }
@@ -465,10 +469,10 @@ const li=k=>{const q=Q[k];return `<li><span class="tag">${q.src}</span><br><b>${
 function book(){show('page');$('#page').innerHTML=`<div class="page"><div class="bar"><button class="x" id="quit" aria-label="回首頁">✕</button><h2>錯題本</h2></div>${wrong.length?`<p>答對一次，那題就會移出錯題本。</p><p class="foot" style="text-align:left">錯題只記在這支手機的這個瀏覽器，下次請用同樣的方式打開。</p><button class="go" id="redo" style="margin:14px 0">重練 ${Math.min(10,wrong.length)} 題</button><ul class="list">${wrong.map(li).join('')}</ul>`:'<p style="padding:24px 0">目前沒有錯題。玩一局，答錯的題目會自動收進來。</p>'}${(IOS||AND)&&!added()?'<button class="flag" id="how">教我加到主畫面</button>':''}</div>`;
  $('#quit').onclick=home;if($('#how'))$('#how').onclick=guide;if(wrong.length)$('#redo').onclick=()=>start('x',mix(wrong).slice(0,10))}
 $('#me').src=IMG.home;$('#yt').href=SET.yt;if(SET.ig){$('#ig').href=SET.ig;$('#ig').hidden=false}
-if(SET.count){hit('/');if(added())hit('open-from-icon');$('#foot').append(' 匿名統計人次，不收集個資。');for(const x of['yt','ig'])$('#'+x).addEventListener('click',()=>hit('click-'+x))}
+if(SET.count){hit('/');if(added())hit('open-from-icon');$('#foot').append(document.createElement('br'),'匿名統計人次，不收集個資。');fetch(`https://${SET.count}.goatcounter.com/counter/%2F.json`).then(r=>r.ok?r.json():0).then(d=>{if(d&&d.count){$('#plays').textContent=`累積遊玩 ${d.count} 人次`;$('#plays').hidden=false}}).catch(()=>{});for(const x of['yt','ig'])$('#'+x).addEventListener('click',()=>hit('click-'+x))}
 for(const m of'rci')$('#m-'+m).onclick=()=>start(m);$('#wrong').onclick=book;
 const route=()=>{const v=readDuel();if(v)invite(v)};addEventListener('hashchange',route);
-const boot=d=>{if(d?.L?.every(k=>Q[k])&&d.view=='play'&&!readDuel()){S=d;if(S.log.length>S.i)S.log.length=S.i;ask()}else{home();if(needGuide())guide();route()}};
+const boot=d=>{if(d?.L?.every(k=>Q[k])&&d.view=='play'&&!readDuel()){S=d;if(S.log.length>S.i)S.log.length=S.i;ask()}else{try{history.replaceState(null,'')}catch{}drawHome();if(needGuide())guide();route()}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data??{});
 }
 </script>
