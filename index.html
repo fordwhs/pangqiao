@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/pI95n42y/1Ir6d1z+UqWOoKCr4Djl/WUr+qOfiHG1o=' 'sha256-E+jgEMEhM3LelPXy7T+tUTEG171NtC91JSrSh2bE6AE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://pangqiao.goatcounter.com; connect-src https://pangqiao.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/pI95n42y/1Ir6d1z+UqWOoKCr4Djl/WUr+qOfiHG1o=' 'sha256-pMGbxmWkligJV01/5OZKBxtmekWA+zzEF3bw+j7fAvk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://pangqiao.goatcounter.com; connect-src https://pangqiao.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>旁敲測擊</title>
@@ -499,7 +499,7 @@ const duelLink=(m,n,t,L)=>`${base()}?openExternalBrowser=1#duel-${m}-${n}-${t}-$
 const readDuel=()=>{const x=location.hash.match(/^#duel-([rci])-(\d+)-(\d+)-([0-9a-z]+)$/);if(!x)return;const L=(x[4].match(/.{4}/g)||[]).map(c=>CODE[c]);return {m:x[1],n:+x[2],t:+x[3],L:L.length==LEN[x[1]]&&L.every(k=>k&&Q[k].m==x[1])&&new Set(L).size==L.length&&+x[2]<=L.length&&+x[3]<=9999?L:null}};
 const buzz=n=>{try{navigator.vibrate?.(n)}catch{}},// 統計人次：只向 GoatCounter 要一張 1x1 圖片，不載入外部程式、不用 cookie
 hit=p=>{if(!SET.count||!/^[a-z0-9-]+$/.test(SET.count))return;const q=new URLSearchParams({p,rnd:Math.random().toString(36).slice(2)});if(p!='/')q.set('e','true');else{q.set('t','旁敲測擊');if(document.referrer)q.set('r',document.referrer);q.set('s',[screen.width,screen.height,devicePixelRatio||1])}new Image().src=`https://${SET.count}.goatcounter.com/count?${q}`};
-const show=v=>{S.view=v;for(const x of['home','play','page'])$('#'+x).hidden=x!=v;$('#why').hidden=true;cancelAnimationFrame(raf);$('#play').style.paddingBottom='';scrollTo(0,0);if(v!='home'&&!history.state?.inGame)try{history.pushState({inGame:1},'')}catch{}};
+const show=v=>{S.view=v;for(const x of['home','play','page']){$('#'+x).hidden=x!=v;if(x!=v&&x!='home')$('#'+x).innerHTML=''}$('#why').hidden=true;cancelAnimationFrame(raf);$('#play').style.paddingBottom='';scrollTo(0,0);if(v!='home'&&!history.state?.inGame)try{history.pushState({inGame:1},'')}catch{}};
 
 // 手機返回鍵：先回首頁，不會直接離開遊戲
 function home(){if(history.state?.inGame)history.back();else drawHome()}
